@@ -39,7 +39,7 @@ macro_rules! select_field {
     ($effects:ident, $field:ident, [$($effect:ident),*]) => {
         if $field.is_some() { $effects.before_commit.extend([$(Effect::$effect),*]); }
     };
-    ($effects:ident, $field:ident, [$($effect:ident),*] + $after:ident) => {
+    ($effects:ident, $field:ident, ([$($effect:ident),*] + $after:ident)) => {
         if $field.is_some() {
             $effects.before_commit.extend([$(Effect::$effect),*]);
             $effects.after_commit.insert(AfterCommit::$after);
@@ -151,8 +151,8 @@ verge_registry! {
     enable_hover_jump_navigator => NoEffect;
     hover_jump_navigator_delay => NoEffect;
     enable_external_controller => [RestartCore];
-    web_mode_enabled => [RestartCore] + Cloudflared;
-    web_mode_port => [RestartCore] + Cloudflared;
+    web_mode_enabled => ([RestartCore] + Cloudflared);
+    web_mode_port => ([RestartCore] + Cloudflared);
     web_mode_remote_enabled => (AfterCommit Cloudflared);
     web_mode_cf_domain => (AfterCommit Cloudflared);
     web_mode_wizard_done => NoEffect;
