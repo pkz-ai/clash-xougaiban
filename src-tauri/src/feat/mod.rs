@@ -28,5 +28,5 @@ pub use proxy::*;
 pub use proxy_chain::*;
 pub use subscription::update_profile;
 pub use tun::*;
-pub use web_mode::{WebModeStatus, dashboard_installed, install_dashboard, reconcile_at_startup, save_web_mode, status as web_mode_status};
+pub use web_mode::{WebModeStatus, install_dashboard, reconcile_at_startup, save_web_mode, status as web_mode_status};
 pub use window::*;

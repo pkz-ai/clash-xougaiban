@@ -1,4 +1,4 @@
-use super::{CmdResult, StringifyErr as _};
+use super::{CmdResult, StringifyErr as _, WithErrorCode as _};
 use crate::{core::{cloudflared, updater::DownloadEvent}, feat};
 use tauri::ipc::Channel;
 

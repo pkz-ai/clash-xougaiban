@@ -13,15 +13,11 @@ use crate::{
 };
 use anyhow::{Context as _, Result, anyhow, bail};
 use clash_verge_logging::{Type, logging};
-use std::{
-    io::{BufRead as _, BufReader, Cursor, Write as _},
-    path::{Path, PathBuf},
-    process::Stdio,
-};
+use std::{io::Cursor, path::{Path, PathBuf}, process::Stdio, sync::LazyLock};
 use tokio::{
-    io::{AsyncReadExt as _, AsyncWriteExt as _},
+    io::{AsyncBufReadExt as _, AsyncReadExt as _, AsyncWriteExt as _, BufReader},
     process::{Child, Command},
-    sync::{Mutex, const_new},
+    sync::Mutex,
 };
 
 const RELEASE_BASE: &str = "https://github.com/cloudflare/cloudflared/releases/latest/download";
@@ -55,19 +51,23 @@ struct State {
     last_error: Option<String>,
 }
 
-static STATE: Mutex<State> = Mutex::const_new(State {
-    child: None,
-    login: None,
-    mode: None,
-    domain: String::new(),
-    last_error: None,
+static STATE: LazyLock<Mutex<State>> = LazyLock::new(|| {
+    Mutex::new(State {
+        child: None,
+        login: None,
+        mode: None,
+        domain: String::new(),
+        last_error: None,
+    })
 });
-static TUNNEL_OUTPUT: Mutex<TunnelOutput> = Mutex::const_new(TunnelOutput {
-    public_url: None,
-    connected: false,
-    tail: Vec::new(),
+static TUNNEL_OUTPUT: LazyLock<Mutex<TunnelOutput>> = LazyLock::new(|| {
+    Mutex::new(TunnelOutput {
+        public_url: None,
+        connected: false,
+        tail: Vec::new(),
+    })
 });
-static LOGIN_URL: Mutex<Option<String>> = const_new(None);
+static LOGIN_URL: LazyLock<Mutex<Option<String>>> = LazyLock::new(|| Mutex::new(None));
 
 #[derive(Clone, Debug, serde::Serialize, specta::Type)]
 pub struct CloudflaredStatus {
@@ -217,7 +217,7 @@ async fn install_binary(package: &[u8], asset: &str) -> Result<()> {
             let path = entry.path()?.into_owned();
             if path.file_name().is_some_and(|name| name == "cloudflared") {
                 let mut buffer = Vec::new();
-                entry.read_to_end(&mut buffer)?;
+                std::io::Read::read_to_end(&mut entry, &mut buffer)?;
                 found = Some(buffer);
                 break;
             }
