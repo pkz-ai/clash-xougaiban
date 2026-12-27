@@ -154,6 +154,53 @@
           }
         }
       }
+    },
+    "webMode": {
+      "title": "網頁模式",
+      "description": "用瀏覽器管理，透過區域網路或 Cloudflare 隧道",
+      "fields": {
+        "enable": "啟用網頁模式",
+        "port": "連接埠",
+        "remote": "公網存取（cloudflared）",
+        "domain": "Cloudflare 網域",
+        "localUrl": "存取位址"
+      },
+      "hints": {
+        "enable": "開啟後核心控制埠監聽區域網路，並提供內建 Web 面板；存取需要下方的金鑰",
+        "remote": "由應用程式託管 cloudflared 隧道，把網頁面板暴露到網際網路；關閉則僅本機與區域網路可用",
+        "secret": "面板金鑰：",
+        "dashboardMissing": "Web 面板尚未下載，區域網路裝置開啟時需要它。"
+      },
+      "placeholders": {
+        "domain": "clash.example.com（留空則使用臨時網域）"
+      },
+      "cloudflare": {
+        "title": "Cloudflare 隧道",
+        "notInstalled": "未偵測到 cloudflared，點擊下載到應用程式目錄（僅需一次）。",
+        "loginRequired": "需要先登入 Cloudflare 授權網域，點擊後在瀏覽器中完成。"
+      },
+      "actions": {
+        "copy": "複製",
+        "installDashboard": "下載面板",
+        "downloadCloudflared": "下載 cloudflared",
+        "login": "登入"
+      },
+      "statuses": {
+        "downloading": "正在下載 {{name}}…",
+        "connected": "隧道已連線",
+        "connecting": "隧道連線中…",
+        "quickTunnel": "臨時網域"
+      },
+      "names": {
+        "cloudflared": "cloudflared",
+        "dashboard": "Web 面板"
+      },
+      "messages": {
+        "invalidPort": "連接埠必須是 1 到 65535 之間的整數",
+        "loginFailed": "Cloudflare 登入啟動失敗",
+        "copyFailed": "複製失敗",
+        "openFailed": "開啟連結失敗"
+      }
     }
   },
   "components": {
@@ -708,6 +755,27 @@
       "fields": {
         "ipAddress": "IP 位址",
         "macAddress": "MAC 位址"
+      }
+    },
+    "webModeWizard": {
+      "title": "網頁模式設定精靈",
+      "ask": {
+        "title": "是否啟用網頁模式？",
+        "description": "啟用後可以在手機或其他電腦的瀏覽器裡管理 pkz-clash。不啟用也不影響桌面端使用。",
+        "skip": "暫不啟用",
+        "enable": "啟用"
+      },
+      "domain": {
+        "title": "有 Cloudflare 網域嗎？",
+        "description": "填寫一個已託管在 Cloudflare 的網域，即可透過公網存取面板（首次需要登入 Cloudflare 授權）。沒有也可以只用區域網路存取。",
+        "lanOnly": "僅區域網路",
+        "enableRemote": "開啟公網存取"
+      },
+      "download": {
+        "title": "正在下載 cloudflared，只需一次…"
+      },
+      "messages": {
+        "downloadFailed": "cloudflared 下載失敗，可在「設定 → Clash → 網頁模式」中重試"
       }
     }
   },

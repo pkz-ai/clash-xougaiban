@@ -1197,6 +1197,7 @@ dependencies = [
  "specta",
  "specta-typescript",
  "sysproxy 0.7.3",
+ "tar",
  "tauri",
  "tauri-build",
  "tauri-plugin-autostart",

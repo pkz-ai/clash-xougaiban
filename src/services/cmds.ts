@@ -511,3 +511,38 @@ export async function checkMediaUnlock(onComplete: Channel<UnlockItem>) {
 export async function checkMediaUnlockItem(name: string) {
   return commands.checkMediaUnlockItem(name)
 }
+
+// Web mode: LAN dashboard plus the managed cloudflared tunnel.
+export async function getWebModeStatus() {
+  return commands.getWebModeStatus()
+}
+
+export async function saveWebMode(
+  enabled: boolean,
+  port: number,
+  remoteEnabled: boolean,
+  domain: string | null,
+) {
+  return commands.saveWebMode(enabled, port, remoteEnabled, domain)
+}
+
+/** Resolves to the binary path; downloads only when the system has no cloudflared. */
+export async function ensureCloudflared(onEvent: Channel<DownloadEvent>) {
+  return commands.ensureCloudflared(onEvent)
+}
+
+export async function cloudflaredLogin() {
+  return commands.cloudflaredLogin()
+}
+
+export async function cloudflaredSetupTunnel(domain: string) {
+  return commands.cloudflaredSetupTunnel(domain)
+}
+
+export async function resetCloudflaredTunnel() {
+  return commands.resetCloudflaredTunnel()
+}
+
+export async function installWebDashboard(onEvent: Channel<DownloadEvent>) {
+  return commands.installWebDashboard(onEvent)
+}

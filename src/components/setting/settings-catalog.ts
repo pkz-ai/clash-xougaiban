@@ -135,6 +135,13 @@ const tunnels = {
   fallback: 'tunnels-expand',
 } satisfies GroupDefaults
 
+const webMode = {
+  section: 'settings.sections.clash.title',
+  path: 'settings.sections.webMode.title',
+  dialog: 'web-mode-viewer',
+  aliases: 'web mode 网页模式 面板 dashboard metacubexd 局域网 LAN remote 远程',
+} satisfies GroupDefaults
+
 const basic = {
   section: 'settings.components.verge.basic.title',
   path: 'settings.components.verge.basic.title',
@@ -416,6 +423,54 @@ const settingsCatalog: readonly SettingEntry[] = [
     'settings.sections.clash.form.fields.tunnels.proxyGroup': 'proxy group ',
     'settings.sections.clash.form.fields.tunnels.proxyNode': 'proxy node ',
     'settings.sections.clash.form.fields.tunnels.actions.add': 'add ',
+  }),
+  ...group(webMode, {
+    'settings.sections.webMode.title': {
+      dialog: 'web-mode-viewer',
+      aliases: 'web mode 网页模式 局域网 LAN 面板 dashboard',
+    },
+    'settings.sections.webMode.fields.enable': {
+      dialog: 'web-mode-viewer',
+      fallback: 'settings.sections.webMode.title',
+    },
+    'settings.sections.webMode.fields.port': {
+      dialog: 'web-mode-viewer',
+      fallback: 'settings.sections.webMode.title',
+    },
+    'settings.sections.webMode.fields.remote': {
+      dialog: 'web-mode-viewer',
+      aliases: 'remote 公网 远程 cloudflared tunnel 隧道',
+      fallback: 'settings.sections.webMode.title',
+    },
+    'settings.sections.webMode.fields.domain': {
+      dialog: 'web-mode-viewer',
+      aliases: 'domain 域名 cloudflare',
+      fallback: 'settings.sections.webMode.title',
+    },
+    'settings.sections.webMode.fields.localUrl': {
+      dialog: 'web-mode-viewer',
+      fallback: 'settings.sections.webMode.title',
+    },
+    'settings.sections.webMode.cloudflare.title': {
+      dialog: 'web-mode-viewer',
+      aliases: 'cloudflare 公网 远程 tunnel 隧道',
+      fallback: 'settings.sections.webMode.title',
+    },
+    'settings.sections.webMode.actions.installDashboard': {
+      dialog: 'web-mode-viewer',
+      aliases: 'dashboard 面板 下载 install',
+      fallback: 'settings.sections.webMode.title',
+    },
+    'settings.sections.webMode.actions.downloadCloudflared': {
+      dialog: 'web-mode-viewer',
+      aliases: 'download cloudflared 下载',
+      fallback: 'settings.sections.webMode.title',
+    },
+    'settings.sections.webMode.actions.login': {
+      dialog: 'web-mode-viewer',
+      aliases: 'login 登录 Cloudflare',
+      fallback: 'settings.sections.webMode.title',
+    },
   }),
   ...group(basic, {
     'settings.components.verge.basic.fields.language': 'language ',

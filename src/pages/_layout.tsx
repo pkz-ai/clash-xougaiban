@@ -9,6 +9,7 @@ import { LayoutSidebar } from '@/components/layout/layout-sidebar'
 import { NoticeManager } from '@/components/layout/notice-manager'
 import { ServiceMigrationDialog } from '@/components/layout/service-migration-dialog'
 import { SysproxyPrivilegeDialog } from '@/components/layout/sysproxy-privilege-dialog'
+import { WebModeWizard } from '@/components/layout/web-mode-wizard'
 import {
   WindowControls,
   WindowResizeHandles,
@@ -147,6 +148,7 @@ const Layout = () => {
       <NoticeManager position={verge?.notice_position} />
       <ServiceMigrationDialog />
       <SysproxyPrivilegeDialog />
+      <WebModeWizard />
       <Paper
         square
         elevation={0}

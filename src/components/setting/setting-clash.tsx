@@ -32,6 +32,7 @@ import { NetworkInterfaceViewer } from './mods/network-interface-viewer'
 import { SettingItem, SettingList } from './mods/setting-comp'
 import { TailscaleViewer } from './mods/tailscale-viewer'
 import { TunnelsViewer } from './mods/tunnels-viewer'
+import { WebModeViewer } from './mods/web-mode-viewer'
 import { WebUIViewer } from './mods/web-ui-viewer'
 import { useSettingDialog } from './settings-search-context'
 
@@ -76,6 +77,7 @@ const SettingClash = ({ onError }: Props) => {
   const dnsRef = useRef<DialogRef>(null)
   const corsRef = useRef<DialogRef>(null)
   const tunnelRef = useRef<DialogRef>(null)
+  const webModeRef = useRef<DialogRef>(null)
   const [tunnelPanel, setTunnelPanel] = useState<'menu' | 'tailscale' | null>(
     null,
   )
@@ -213,6 +215,7 @@ const SettingClash = ({ onError }: Props) => {
         </List>
       </BaseDialog>
       <TunnelsViewer ref={tunnelRef} />
+      <WebModeViewer ref={webModeRef} />
       {tunnelPanel === 'tailscale' && (
         <TailscaleViewer onClose={closeTunnelPanel} />
       )}
@@ -429,6 +432,23 @@ const SettingClash = ({ onError }: Props) => {
           t('settings.modals.tailscale.title'),
         ].join(' · ')}
         onClick={() => setTunnelPanel('menu')}
+      />
+
+      <SettingItem
+        data-setting-target="settings.sections.webMode.title"
+        label={t('settings.sections.webMode.title')}
+        secondary={
+          verge?.web_mode_enabled
+            ? [
+                verge.web_mode_port,
+                verge.web_mode_remote_enabled &&
+                  (verge.web_mode_cf_domain || t('settings.sections.webMode.statuses.quickTunnel')),
+              ]
+                .filter(Boolean)
+                .join(' · ')
+            : t('settings.sections.webMode.description')
+        }
+        onClick={() => webModeRef.current?.open()}
       />
     </SettingList>
   )

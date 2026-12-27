@@ -2,6 +2,14 @@ use std::time::Duration;
 
 pub mod network {
     pub const DEFAULT_EXTERNAL_CONTROLLER: &str = "127.0.0.1:9097";
+    /// LAN-facing control port used by web mode; kept apart from the mixed/socks/http ports.
+    pub const DEFAULT_WEB_MODE_PORT: u16 = 9097;
+    /// Mihomo downloads this archive when the external-ui directory is empty.
+    pub const WEB_UI_DOWNLOAD_URL: &str =
+        "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip";
+    pub const WEB_UI_DIR: &str = "web-ui";
+    pub const CLOUDFLARED_DIR: &str = "cloudflared";
+    pub const CLOUDFLARED_TUNNEL_NAME: &str = "pkz-clash";
 
     pub mod ports {
         #[cfg(not(target_os = "windows"))]

@@ -203,6 +203,16 @@ pub struct IVerge {
     pub hover_jump_navigator_delay: Option<u64>,
 
     pub enable_external_controller: Option<bool>,
+
+    /// 网页模式：内核控制端口监听局域网并提供内置 Web 面板
+    pub web_mode_enabled: Option<bool>,
+    pub web_mode_port: Option<u16>,
+    /// 通过应用托管的 cloudflared 隧道对外暴露网页面板
+    pub web_mode_remote_enabled: Option<bool>,
+    /// Cloudflare 上的域名；为空时使用 TryCloudflare 临时域名
+    pub web_mode_cf_domain: Option<String>,
+    /// 首次运行向导是否已完成
+    pub web_mode_wizard_done: Option<bool>,
 }
 
 #[derive(Default, Debug, Clone, Deserialize, Serialize, specta::Type)]
@@ -410,6 +420,11 @@ impl IVerge {
             enable_dns_settings: Some(false),
             home_cards: None,
             enable_external_controller: Some(false),
+            web_mode_enabled: Some(false),
+            web_mode_port: Some(crate::constants::network::DEFAULT_WEB_MODE_PORT),
+            web_mode_remote_enabled: Some(false),
+            web_mode_cf_domain: None,
+            web_mode_wizard_done: None,
             ..Self::default()
         }
     }
@@ -510,8 +525,46 @@ impl IVerge {
         patch_opt_field!(self, patch, enable_dns_settings);
         patch_opt_field!(self, patch, home_cards);
         patch_opt_field!(self, patch, enable_external_controller);
+        patch_opt_field!(self, patch, web_mode_enabled);
+        patch_opt_field!(self, patch, web_mode_port);
+        patch_opt_field!(self, patch, web_mode_remote_enabled);
+        if let Some(domain) = patch.web_mode_cf_domain.as_ref() {
+            self.web_mode_cf_domain = Some(normalize_cf_domain(domain));
+        }
+        patch_opt_field!(self, patch, web_mode_wizard_done);
     }
 
+    pub fn web_mode_port(&self) -> u16 {
+        self.web_mode_port
+            .filter(|port| *port > 0)
+            .unwrap_or(crate::constants::network::DEFAULT_WEB_MODE_PORT)
+    }
+
+    pub fn web_mode_domain(&self) -> String {
+        self.web_mode_cf_domain
+            .as_deref()
+            .map(normalize_cf_domain)
+            .unwrap_or_default()
+    }
+}
+
+/// Accepts the bare zone apex, a `https://` URL, or a path, and keeps only the host.
+fn normalize_cf_domain(raw: &str) -> String {
+    let trimmed = raw.trim();
+    let without_scheme = trimmed
+        .strip_prefix("https://")
+        .or_else(|| trimmed.strip_prefix("http://"))
+        .unwrap_or(trimmed);
+    without_scheme
+        .split(['/', '?', '#'])
+        .next()
+        .unwrap_or_default()
+        .trim()
+        .trim_end_matches('.')
+        .to_lowercase()
+}
+
+impl IVerge {
     pub fn get_log_level(&self) -> LevelFilter {
         if let Some(level) = self.app_log_level.as_ref() {
             match level.to_lowercase().as_str() {

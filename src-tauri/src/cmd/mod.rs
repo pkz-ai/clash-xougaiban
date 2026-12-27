@@ -103,6 +103,7 @@ pub mod system;
 pub mod uwp;
 pub mod validate;
 pub mod verge;
+pub mod web_mode;
 pub mod webdav;
 
 pub use app::*;
@@ -120,6 +121,7 @@ pub use service::*;
 pub use system::*;
 pub use uwp::*;
 pub use verge::*;
+pub use web_mode::*;
 pub use webdav::*;
 
 pub trait StringifyErr<T> {

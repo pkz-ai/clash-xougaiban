@@ -183,6 +183,7 @@ pub(super) async fn apply(config_write: &MutexGuard<'_, ()>, patch: Patch<'_>, e
             for effect in effects.after_commit {
                 match effect {
                     AfterCommit::BackupSettings => auto_backup::publish_settings(&verge.data_arc()),
+                    AfterCommit::Cloudflared => crate::core::cloudflared::sync_with_config().await,
                 }
             }
             announce(Refresh::Verge);

@@ -192,9 +192,64 @@ export const commands = {
     }),
   checkMediaUnlockItem: (name: string) =>
     __TAURI_INVOKE<UnlockItem_Serialize>('check_media_unlock_item', { name }),
+  getWebModeStatus: () =>
+    __TAURI_INVOKE<WebModeStatus_Serialize>('get_web_mode_status'),
+  /**  Applies enabled/port/remote/domain together so the core restarts once and the tunnel follows. */
+  saveWebMode: (
+    enabled: boolean,
+    port: number,
+    remoteEnabled: boolean,
+    domain: string | null,
+  ) =>
+    __TAURI_INVOKE<null>('save_web_mode', {
+      enabled,
+      port,
+      remoteEnabled,
+      domain,
+    }),
+  /**  Uses the system cloudflared when present; otherwise downloads it once into the app directory. */
+  ensureCloudflared: (onEvent: Channel<DownloadEvent_Deserialize>) =>
+    __TAURI_INVOKE<string>('ensure_cloudflared', { onEvent }),
+  /**  Returns the browser URL for `cloudflared tunnel login`; poll `get_web_mode_status` for `cert_ready`. */
+  cloudflaredLogin: () => __TAURI_INVOKE<string>('cloudflared_login'),
+  cloudflaredSetupTunnel: (domain: string) =>
+    __TAURI_INVOKE<string>('cloudflared_setup_tunnel', { domain }),
+  resetCloudflaredTunnel: () =>
+    __TAURI_INVOKE<null>('reset_cloudflared_tunnel'),
+  /**  Fetches the dashboard for cores that cannot reach GitHub; returns false when cancelled. */
+  installWebDashboard: (onEvent: Channel<DownloadEvent_Deserialize>) =>
+    __TAURI_INVOKE<boolean>('install_web_dashboard', { onEvent }),
 }
 
 /* Types */
+export type WebModeStatus = WebModeStatus_Serialize
+
+export type WebModeStatus_Serialize = {
+  enabled: boolean
+  port: number
+  remoteEnabled: boolean
+  domain: string
+  secret: string
+  dashboardInstalled: boolean
+  lanAddresses: string[]
+  cloudflared: CloudflaredStatus_Serialize
+}
+
+export type CloudflaredStatus = CloudflaredStatus_Serialize
+
+export type CloudflaredStatus_Serialize = {
+  installed: boolean
+  binaryPath: string | null
+  certReady: boolean
+  tunnelId: string | null
+  tunnelDomain: string | null
+  running: boolean
+  connected: boolean
+  publicUrl: string | null
+  lastError: string | null
+  logTail: string[]
+}
+
 export type AutoProxy = {
   enable: boolean
   url: string
@@ -460,6 +515,11 @@ export type IVerge_Deserialize = {
   /**  代理页面自动滚动延迟（毫秒） */
   hover_jump_navigator_delay?: number | null
   enable_external_controller?: boolean | null
+  web_mode_enabled?: boolean | null
+  web_mode_port?: number | null
+  web_mode_remote_enabled?: boolean | null
+  web_mode_cf_domain?: string | null
+  web_mode_wizard_done?: boolean | null
   tray_icon?: string | null
   verge_redir_port?: number | null
   verge_redir_enabled?: boolean | null
@@ -547,6 +607,11 @@ export type IVerge_Serialize = {
   /**  代理页面自动滚动延迟（毫秒） */
   hover_jump_navigator_delay: number | null
   enable_external_controller: boolean | null
+  web_mode_enabled: boolean | null
+  web_mode_port: number | null
+  web_mode_remote_enabled: boolean | null
+  web_mode_cf_domain: string | null
+  web_mode_wizard_done: boolean | null
   tray_icon?: string | null
   verge_redir_port?: number | null
   verge_redir_enabled?: boolean | null

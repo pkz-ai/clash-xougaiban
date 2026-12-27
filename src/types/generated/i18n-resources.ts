@@ -1326,6 +1326,27 @@ export interface TranslationResources {
           }
           title: string
         }
+        webModeWizard: {
+          ask: {
+            description: string
+            enable: string
+            skip: string
+            title: string
+          }
+          domain: {
+            description: string
+            enableRemote: string
+            lanOnly: string
+            title: string
+          }
+          download: {
+            title: string
+          }
+          messages: {
+            downloadFailed: string
+          }
+          title: string
+        }
         webUI: {
           actions: {
             openUrl: string
@@ -1504,6 +1525,53 @@ export interface TranslationResources {
           tooltips: {
             silentStart: string
           }
+        }
+        webMode: {
+          actions: {
+            copy: string
+            downloadCloudflared: string
+            installDashboard: string
+            login: string
+          }
+          cloudflare: {
+            loginRequired: string
+            notInstalled: string
+            title: string
+          }
+          description: string
+          fields: {
+            domain: string
+            enable: string
+            localUrl: string
+            port: string
+            remote: string
+          }
+          hints: {
+            dashboardMissing: string
+            enable: string
+            remote: string
+            secret: string
+          }
+          messages: {
+            copyFailed: string
+            invalidPort: string
+            loginFailed: string
+            openFailed: string
+          }
+          names: {
+            cloudflared: string
+            dashboard: string
+          }
+          placeholders: {
+            domain: string
+          }
+          statuses: {
+            connected: string
+            connecting: string
+            downloading: string
+            quickTunnel: string
+          }
+          title: string
         }
       }
       statuses: {

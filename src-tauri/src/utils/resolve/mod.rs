@@ -90,6 +90,11 @@ async fn resolve_setup() {
         init_auto_backup(),
     );
 
+    // Web mode binds the core to the LAN and may own a tunnel child; both follow the core up.
+    AsyncHandler::spawn(|| async {
+        feat::reconcile_at_startup().await;
+    });
+
     Handle::refresh_clash();
     refresh_tray_menu().await;
     resolve_done();

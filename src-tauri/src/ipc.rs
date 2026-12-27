@@ -98,6 +98,13 @@ pub fn builder() -> tauri_specta::Builder<tauri::Wry> {
             cmd::get_unlock_items,
             cmd::check_media_unlock,
             cmd::check_media_unlock_item,
+            cmd::get_web_mode_status,
+            cmd::save_web_mode,
+            cmd::ensure_cloudflared,
+            cmd::cloudflared_login,
+            cmd::cloudflared_setup_tunnel,
+            cmd::reset_cloudflared_tunnel,
+            cmd::install_web_dashboard,
         ])
         .error_handling(tauri_specta::ErrorHandlingMode::Throw)
         .typ::<crate::core::notify::notification::VergeEventPayloads>()

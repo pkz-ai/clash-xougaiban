@@ -154,6 +154,53 @@
           }
         }
       }
+    },
+    "webMode": {
+      "title": "Web Mode",
+      "description": "Manage pkz-clash from a browser over the LAN or a Cloudflare tunnel",
+      "fields": {
+        "enable": "Enable web mode",
+        "port": "Port",
+        "remote": "Public access (cloudflared)",
+        "domain": "Cloudflare domain",
+        "localUrl": "Open dashboard"
+      },
+      "hints": {
+        "enable": "The core's control port listens on the LAN and serves the built-in web dashboard; the secret below is required to open it",
+        "remote": "The app runs a managed cloudflared tunnel that publishes the dashboard to the internet; off means this device and the LAN only",
+        "secret": "Dashboard secret:",
+        "dashboardMissing": "The web dashboard has not been downloaded yet; LAN devices need it."
+      },
+      "placeholders": {
+        "domain": "clash.example.com (empty = temporary address)"
+      },
+      "cloudflare": {
+        "title": "Cloudflare tunnel",
+        "notInstalled": "cloudflared was not found. Click to download it into the app directory (once).",
+        "loginRequired": "Sign in to Cloudflare to authorize the domain first; finish it in the browser that opens."
+      },
+      "actions": {
+        "copy": "Copy",
+        "installDashboard": "Download dashboard",
+        "downloadCloudflared": "Download cloudflared",
+        "login": "Sign in"
+      },
+      "statuses": {
+        "downloading": "Downloading {{name}}…",
+        "connected": "Tunnel connected",
+        "connecting": "Tunnel connecting…",
+        "quickTunnel": "temporary address"
+      },
+      "names": {
+        "cloudflared": "cloudflared",
+        "dashboard": "web dashboard"
+      },
+      "messages": {
+        "invalidPort": "The port must be an integer between 1 and 65535",
+        "loginFailed": "Could not start the Cloudflare sign-in",
+        "copyFailed": "Copy failed",
+        "openFailed": "Could not open the link"
+      }
     }
   },
   "components": {
@@ -708,6 +755,27 @@
       "fields": {
         "ipAddress": "IP Adresi",
         "macAddress": "MAC Adresi"
+      }
+    },
+    "webModeWizard": {
+      "title": "Web Mode Setup",
+      "ask": {
+        "title": "Enable web mode?",
+        "description": "Manage pkz-clash from a phone or another computer's browser. Declining does not affect the desktop app.",
+        "skip": "Not now",
+        "enable": "Enable"
+      },
+      "domain": {
+        "title": "Do you have a Cloudflare domain?",
+        "description": "Enter a domain hosted on Cloudflare to reach the dashboard from the internet (the first time you sign in to Cloudflare to authorize it). Without one, the dashboard stays available on the LAN.",
+        "lanOnly": "LAN only",
+        "enableRemote": "Enable public access"
+      },
+      "download": {
+        "title": "Downloading cloudflared, this happens only once…"
+      },
+      "messages": {
+        "downloadFailed": "cloudflared could not be downloaded; retry under Settings → Clash → Web Mode"
       }
     }
   },

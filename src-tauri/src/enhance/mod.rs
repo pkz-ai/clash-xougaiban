@@ -1,9 +1,11 @@
 mod chain;
 pub(crate) mod proxy_chain;
 mod tailscale;
+mod web_mode;
 
 pub(crate) use self::chain::invalidate_chain_item;
 use self::chain::load_chain_item;
+use self::web_mode::WebModeRuntime;
 use crate::core::handle::Handle;
 use crate::core::notify::NoticeStatus;
 use crate::utils::dirs;
@@ -27,6 +29,7 @@ struct ConfigValues {
     render: RenderSettings,
     dns_settings: ProfileDnsSettings,
     tailscale: Option<crate::config::tailscale::TailscaleSettings>,
+    web_mode: Option<WebModeRuntime>,
 }
 
 async fn load_optional_item(item: Option<&PrfItem>) -> Option<Arc<ChainItem>> {
@@ -54,6 +57,7 @@ async fn get_config_values(profile_uid: &str) -> ConfigValues {
     let enable_external_controller = enable_external_controller.unwrap_or(false);
     let dns_settings = verge_arc.dns_settings_for(profile_uid);
     let tailscale = verge_arc.tailscale.clone().filter(|settings| settings.enabled);
+    let web_mode = WebModeRuntime::from_verge(&verge_arc);
 
     let (enable_tun, enable_builtin, socks_enabled, http_enabled) = (
         enable_tun_mode.unwrap_or(false),
@@ -87,6 +91,7 @@ async fn get_config_values(profile_uid: &str) -> ConfigValues {
         },
         dns_settings,
         tailscale,
+        web_mode,
     }
 }
 
@@ -212,6 +217,9 @@ pub async fn render_runtime_config(
     }
     if let Some(network) = settings.tailscale {
         tailscale::apply(&mut config, &network, prepend_end)?;
+    }
+    if let Some(mode) = &settings.web_mode {
+        web_mode::apply(&mut config, mode);
     }
     notify_discarded_keys(discarded_keys);
 

@@ -154,6 +154,53 @@
           }
         }
       }
+    },
+    "webMode": {
+      "title": "网页模式",
+      "description": "用浏览器管理，通过局域网或 Cloudflare 隧道访问",
+      "fields": {
+        "enable": "启用网页模式",
+        "port": "端口",
+        "remote": "公网访问（cloudflared）",
+        "domain": "Cloudflare 域名",
+        "localUrl": "访问地址"
+      },
+      "hints": {
+        "enable": "开启后内核控制端口监听局域网，并提供内置 Web 面板；访问需要下方的密钥",
+        "remote": "由应用托管 cloudflared 隧道，把网页面板暴露到互联网；关闭则仅本机和局域网可用",
+        "secret": "面板密钥：",
+        "dashboardMissing": "Web 面板尚未下载，局域网设备打开时需要它。"
+      },
+      "placeholders": {
+        "domain": "clash.example.com（留空则使用临时域名）"
+      },
+      "cloudflare": {
+        "title": "Cloudflare 隧道",
+        "notInstalled": "未检测到 cloudflared，点击下载到应用目录（仅需一次）。",
+        "loginRequired": "需要先登录 Cloudflare 授权域名，点击后在浏览器中完成。"
+      },
+      "actions": {
+        "copy": "复制",
+        "installDashboard": "下载面板",
+        "downloadCloudflared": "下载 cloudflared",
+        "login": "登录"
+      },
+      "statuses": {
+        "downloading": "正在下载 {{name}}…",
+        "connected": "隧道已连接",
+        "connecting": "隧道连接中…",
+        "quickTunnel": "临时域名"
+      },
+      "names": {
+        "cloudflared": "cloudflared",
+        "dashboard": "Web 面板"
+      },
+      "messages": {
+        "invalidPort": "端口必须是 1 到 65535 之间的整数",
+        "loginFailed": "Cloudflare 登录启动失败",
+        "copyFailed": "复制失败",
+        "openFailed": "打开链接失败"
+      }
     }
   },
   "components": {
@@ -708,6 +755,27 @@
       "fields": {
         "ipAddress": "IP 地址",
         "macAddress": "MAC 地址"
+      }
+    },
+    "webModeWizard": {
+      "title": "网页模式设置向导",
+      "ask": {
+        "title": "是否启用网页模式？",
+        "description": "启用后可以在手机或其他电脑的浏览器里管理 pkz-clash。不启用也不影响桌面端使用。",
+        "skip": "暂不启用",
+        "enable": "启用"
+      },
+      "domain": {
+        "title": "有 Cloudflare 域名吗？",
+        "description": "填写一个已托管在 Cloudflare 的域名，即可通过公网访问面板（首次需要登录 Cloudflare 授权）。没有也可以只用局域网访问。",
+        "lanOnly": "仅局域网",
+        "enableRemote": "开启公网访问"
+      },
+      "download": {
+        "title": "正在下载 cloudflared，只需一次…"
+      },
+      "messages": {
+        "downloadFailed": "cloudflared 下载失败，可在「设置 → Clash → 网页模式」中重试"
       }
     }
   },
