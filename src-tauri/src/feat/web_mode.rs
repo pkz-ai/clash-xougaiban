@@ -109,6 +109,8 @@ pub async fn status() -> WebModeStatus {
 }
 
 fn lan_addresses() -> Vec<String> {
+    use network_interface::NetworkInterfaceConfig as _;
+
     let Ok(interfaces) = network_interface::NetworkInterface::show() else {
         return Vec::new();
     };
@@ -135,7 +137,7 @@ pub async fn save_web_mode(enabled: bool, port: u16, remote_enabled: bool, domai
         web_mode_enabled: Some(enabled),
         web_mode_port: Some(port),
         web_mode_remote_enabled: Some(remote_enabled),
-        web_mode_cf_domain: domain,
+        web_mode_cf_domain: domain.map(Into::into),
         ..Default::default()
     };
     super::patch_verge(&patch, false).await
@@ -153,7 +155,7 @@ pub async fn reconcile_at_startup() {
 }
 
 /// Fetches the dashboard into the external-ui directory for cores that cannot reach GitHub.
-pub async fn install_dashboard<F: Fn(DownloadEvent)>(on_event: F) -> Result<()> {
+pub async fn install_dashboard<F: Fn(DownloadEvent) + Sync>(on_event: F) -> Result<()> {
     let target = dashboard_dir()?;
     let staging = target.with_extension("download");
     let _ = std::fs::remove_dir_all(&staging);

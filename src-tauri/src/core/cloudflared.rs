@@ -405,10 +405,10 @@ pub async fn setup_tunnel(domain: &str) -> Result<String> {
     tokio::fs::create_dir_all(dir()?).await?;
     let mut args = tunnel_args()?;
     args.extend(["create".into(), network::CLOUDFLARED_TUNNEL_NAME.into()]);
-    let mut command = command(&binary);
-    command.args(&args);
-    origin_cert_env(&mut command)?;
-    let output = command.output().await.context("failed to run cloudflared tunnel create")?;
+    let mut cmd = command(&binary);
+    cmd.args(&args);
+    origin_cert_env(&mut cmd)?;
+    let output = cmd.output().await.context("failed to run cloudflared tunnel create")?;
     let text = format!(
         "{}{}",
         String::from_utf8_lossy(&output.stdout),
@@ -422,10 +422,10 @@ pub async fn setup_tunnel(domain: &str) -> Result<String> {
 
     let mut args = tunnel_args()?;
     args.extend(["route".into(), "dns".into(), id.clone(), domain.into()]);
-    let mut command = command(&binary);
-    command.args(&args);
-    origin_cert_env(&mut command)?;
-    let output = command.output().await.context("failed to route the domain to the tunnel")?;
+    let mut cmd = command(&binary);
+    cmd.args(&args);
+    origin_cert_env(&mut cmd)?;
+    let output = cmd.output().await.context("failed to route the domain to the tunnel")?;
     let text = format!(
         "{}{}",
         String::from_utf8_lossy(&output.stdout),
@@ -589,6 +589,7 @@ pub async fn status() -> CloudflaredStatus {
             .is_some_and(|child| child.try_wait().map(|status| status.is_none()).unwrap_or(false));
         (running, state.last_error.clone())
     };
+    let fallback_url = tunnel_domain.as_deref().map(|domain| format!("https://{domain}"));
     let output = TUNNEL_OUTPUT.lock().await;
     CloudflaredStatus {
         installed: binary.is_some(),
@@ -598,10 +599,7 @@ pub async fn status() -> CloudflaredStatus {
         tunnel_domain,
         running,
         connected: running && output.connected,
-        public_url: output
-            .public_url
-            .clone()
-            .or_else(|| tunnel_domain.as_deref().map(|domain| format!("https://{domain}"))),
+        public_url: output.public_url.clone().or(fallback_url),
         last_error,
         log_tail: output.tail.clone(),
     }

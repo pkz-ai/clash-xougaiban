@@ -540,10 +540,10 @@ impl IVerge {
             .unwrap_or(crate::constants::network::DEFAULT_WEB_MODE_PORT)
     }
 
-    pub fn web_mode_domain(&self) -> String {
+    pub fn web_mode_domain(&self) -> std::string::String {
         self.web_mode_cf_domain
             .as_deref()
-            .map(normalize_cf_domain)
+            .map(|domain| normalize_cf_domain(domain).to_string())
             .unwrap_or_default()
     }
 }
@@ -562,6 +562,7 @@ fn normalize_cf_domain(raw: &str) -> String {
         .trim()
         .trim_end_matches('.')
         .to_lowercase()
+        .into()
 }
 
 impl IVerge {
