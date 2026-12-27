@@ -108,6 +108,8 @@ jobs:
           prerelease: false
           token: ${{ secrets.GITHUB_TOKEN }}
           generate_release_notes: false
+          # Rebuilding an older version from another ref must not become the updater's "latest".
+          make_latest: ${{ github.ref == 'refs/heads/dev' }}
 
   clean_old_assets:
     name: Clean Old Release Assets
