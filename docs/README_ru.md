@@ -1,12 +1,12 @@
 <h1 align="center">
-  <img src="../src-tauri/icons/icon.png" alt="Clash" width="128" />
+  <img src="../src-tauri/icons/icon.png" alt="clash" width="128" />
   <br>
-  Continuation of <a href="https://github.com/zzzgydi/clash-verge">Clash Verge</a>
+  Continuation of <a href="https://github.com/zzzgydi/clash-verge">pkz-clash</a>
   <br>
 </h1>
 
 <h3 align="center">
-Clash Meta GUI базируется на <a href="https://github.com/tauri-apps/tauri">Tauri</a>.
+clash Meta GUI базируется на <a href="https://github.com/tauri-apps/tauri">Tauri</a>.
 </h3>
 
 <p align="center">
@@ -51,12 +51,12 @@ Clash Meta GUI базируется на <a href="https://github.com/tauri-apps/
 #### [Doggygo VPN —— технический VPN-сервис (айрпорт)](https://cvr.dginv.click/#/register?code=oaxsAGo6)
 
 - Высокопроизводительный иностранный VPN-сервис (айрпорт) с бесплатным пробным периодом, выгодными тарифами, возможностью разблокировки потокового ТВ и первым в мире поддержкой протокола Hysteria.
-- Зарегистрируйтесь по эксклюзивной ссылке Clash Verge и получите 3 дня бесплатного использования, 1 Гб трафика в день: [регистрация](https://cvr.dginv.click/#/register?code=oaxsAGo6)
-- Эксклюзивный промо-код на скидку 20% для Clash Verge: verge20 (только 500 штук)
+- Зарегистрируйтесь по эксклюзивной ссылке pkz-clash и получите 3 дня бесплатного использования, 1 Гб трафика в день: [регистрация](https://cvr.dginv.click/#/register?code=oaxsAGo6)
+- Эксклюзивный промо-код на скидку 20% для pkz-clash: verge20 (только 500 штук)
 - Специальный тарифный план всего за 15,8 юаней в месяц, 160 Гб трафика, скидка 20% при оплате за год
 - Команда за рубежом, без риска побега, до 50% кэшбэка
 - Архитектура с балансировкойнагрузки, высокоскоростная выделенная линия (совместима со старыми клиентами), чрезвычайно низкая задержка, без проблем в часы пик, 4K видео загружается мгновенно
-- Первый в мире VPN-сервис (айрпорт) на **протоколе QUIC**, теперь с более быстрыми протоколами семейства QUIC (лучшее сочетание с клиентом Clash Verge)
+- Первый в мире VPN-сервис (айрпорт) на **протоколе QUIC**, теперь с более быстрыми протоколами семейства QUIC (лучшее сочетание с клиентом pkz-clash)
 - Разблокировка потоковые сервисы и ChatGPT
 - Официальный сайт: [https://狗狗加速.com](https://cvr.dginv.click/#/register?code=oaxsAGo6)
 
@@ -85,7 +85,7 @@ Clash Meta GUI базируется на <a href="https://github.com/tauri-apps/
 ## Фичи
 
 - Основан на произвоительном Rust и фреймворке Tauri 2
-- Имеет встроенное ядро [Clash.Meta(mihomo)](https://github.com/MetaCubeX/mihomo) и поддерживает переключение на ядро версии `Alpha`.
+- Имеет встроенное ядро [clash.Meta(mihomo)](https://github.com/MetaCubeX/mihomo) и поддерживает переключение на ядро версии `Alpha`.
 - Чистый и эстетичный пользовательский интерфейс, поддержка настраиваемых цветов темы, значков прокси-группы/системного трея и `CSS Injection`。
 - Управление и расширение конфигурационными файлами (Merge и Script), подсказки по синтаксису конфигурационных файлов.
 - Режим системного прокси и защита, `TUN (Tunneled Network Interface)` режим.
@@ -98,7 +98,7 @@ Clash Meta GUI базируется на <a href="https://github.com/tauri-apps/
 
 ### Донат
 
-[Поддержите развитие Clash Verge Rev](https://github.com/sponsors/clash-verge-rev)
+[Поддержите развитие pkz-clash Rev](https://github.com/sponsors/clash-verge-rev)
 
 ## Разработка
 
@@ -118,13 +118,13 @@ pnpm dev
 
 ## Благодарность
 
-Clash Verge rev был основан на этих проектах или вдохновлен ими, и так далее:
+pkz-clash rev был основан на этих проектах или вдохновлен ими, и так далее:
 
-- [zzzgydi/clash-verge](https://github.com/zzzgydi/clash-verge): Графический интерфейс Clash на основе tauri. Поддерживает Windows, macOS и Linux.
+- [zzzgydi/clash-verge](https://github.com/zzzgydi/clash-verge): Графический интерфейс clash на основе tauri. Поддерживает Windows, macOS и Linux.
 - [tauri-apps/tauri](https://github.com/tauri-apps/tauri): Создавайте более компактные, быстрые и безопасные настольные приложения с веб-интерфейсом.
 - [Dreamacro/clash](https://github.com/Dreamacro/clash): Правило-ориентированный туннель на Go.
 - [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo): Правило-ориентированный туннель на Go.
-- [Fndroid/clash_for_windows_pkg](https://github.com/Fndroid/clash_for_windows_pkg): Графический интерфейс пользователя для Windows/macOS на основе Clash.
+- [Fndroid/clash_for_windows_pkg](https://github.com/Fndroid/clash_for_windows_pkg): Графический интерфейс пользователя для Windows/macOS на основе clash.
 - [vitejs/vite](https://github.com/vitejs/vite): Инструменты нового поколения для фронтенда. Они быстрые!
 
 ## Лицензия
