@@ -1,7 +1,7 @@
 <h1 align="center">
   <img src="../src-tauri/icons/icon.png" alt="Clash" width="128" />
   <br>
-  Continuation of <a href="https://github.com/zzzgydi/clash-verge">Clash Verge</a>
+  Continuation of <a href="https://github.com/zzzgydi/clash-verge">pkz-clash</a>
   <br>
 </h1>
 
@@ -56,16 +56,16 @@ Join [@clash_verge_rev](https://t.me/clash_verge_re) for update announcements.
 
 🚀 A high-performance, overseas, technical-grade proxy service offering free trials and discounted plans, fully unlocking streaming platforms and AI services. The world’s first provider to adopt the **QUIC protocol**.
 
-🎁 Register via the **Clash Verge exclusive invitation link** to receive **3 days of free trial**, with **1GB traffic per day**: 👉 [Register here](https://cvr.dginv.click/#/register?code=oaxsAGo6)
+🎁 Register via the **pkz-clash exclusive invitation link** to receive **3 days of free trial**, with **1GB traffic per day**: 👉 [Register here](https://cvr.dginv.click/#/register?code=oaxsAGo6)
 
 #### **Core Advantages:**
 
 - 📱 Self-developed iOS client (the industry’s “only one”), with technology proven in production and **significant ongoing R&D investment**
-- 🧑‍💻 **12-hour live customer support** (also assists with Clash Verge usage issues)
+- 🧑‍💻 **12-hour live customer support** (also assists with pkz-clash usage issues)
 - 💰 Discounted plans at **only CNY 21 per month, 160GB traffic, 20% off with annual billing**
 - 🌍 Overseas team, no risk of shutdown or exit scams, with up to **50% referral commission**
 - ⚙️ **Cluster-based load balancing** architecture with **real-time load monitoring and elastic scaling**, high-speed dedicated lines (compatible with legacy clients), ultra-low latency, unaffected by peak hours, **4K streaming loads instantly**
-- ⚡ The world’s first **QUIC-protocol-based proxy service**, now featuring faster **QUIC-family protocols** (best paired with the Clash Verge client)
+- ⚡ The world’s first **QUIC-protocol-based proxy service**, now featuring faster **QUIC-family protocols** (best paired with the pkz-clash client)
 - 🎬 Unlocks **streaming platforms and mainstream AI services**
 
 🌐 Official Website: 👉 [https://狗狗加速.com](https://cvr.dginv.click/#/register?code=oaxsAGo6)
@@ -108,7 +108,7 @@ See the [FAQ page](https://clash-verge-rev.github.io/faq/windows.html) for platf
 
 ### Donation
 
-[Support Clash Verge Rev development](https://github.com/sponsors/clash-verge-rev)
+[Support pkz-clash development](https://github.com/sponsors/clash-verge-rev)
 
 ## Development
 
@@ -128,7 +128,7 @@ Issues and pull requests are welcome!
 
 ## Acknowledgement
 
-Clash Verge Rev builds on or draws inspiration from these projects:
+pkz-clash builds on or draws inspiration from these projects:
 
 - [zzzgydi/clash-verge](https://github.com/zzzgydi/clash-verge): A Tauri-based Clash GUI for Windows, macOS, and Linux.
 - [tauri-apps/tauri](https://github.com/tauri-apps/tauri): Build smaller, faster, more secure desktop apps with a web frontend.
@@ -139,7 +139,7 @@ Clash Verge Rev builds on or draws inspiration from these projects:
 
 ## Privacy
 
-Clash Verge Rev does not collect any user data; configuration and logs stay on
+pkz-clash does not collect any user data; configuration and logs stay on
 your own device. See the [Privacy Policy](../PRIVACY.md) for details.
 
 ## License

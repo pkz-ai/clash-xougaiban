@@ -1,7 +1,7 @@
 <h1 align="center">
   <img src="../src-tauri/icons/icon.png" alt="Clash" width="128" />
   <br>
-  <a href="https://github.com/zzzgydi/clash-verge">Clash Verge</a>의 후속 프로젝트
+  <a href="https://github.com/zzzgydi/clash-verge">pkz-clash</a>의 후속 프로젝트
   <br>
 </h1>
 
@@ -55,12 +55,12 @@ Windows (x64/x86), Linux (x64/arm64), macOS 11+ (Intel/Apple)을 지원합니다
 #### [Doggygo VPN — 고성능 글로벌 가속기](https://cvr.dginv.click/#/register?code=oaxsAGo6)
 
 - 무료 체험, 할인 요금제, 스트리밍 해제, 선도적인 Hysteria 프로토콜 지원을 갖춘 고성능 해외 네트워크 서비스
-- Clash Verge 전용 초대 링크로 가입 시 3일간 매일 1GB 무료 체험 제공: [가입하기](https://cvr.dginv.click/#/register?code=oaxsAGo6)
-- Clash Verge 전용 20% 할인 코드: `verge20` (선착순 500회)
+- pkz-clash 전용 초대 링크로 가입 시 3일간 매일 1GB 무료 체험 제공: [가입하기](https://cvr.dginv.click/#/register?code=oaxsAGo6)
+- pkz-clash 전용 20% 할인 코드: `verge20` (선착순 500회)
 - 월 15.8위안부터 160GB 제공, 연간 결제 시 추가 20% 할인
 - 해외 팀 운영, 높은 신뢰성, 최대 50% 커미션
 - 로드밸런싱 클러스터, 고속 전용 회선(구 클라이언트 호환), 매우 낮은 지연, 4K도 쾌적
-- 세계 최초 **QUIC 프로토콜** 지원, 더 빠른 QUIC 계열 프로토콜 제공 (Clash Verge 클라이언트와 최적의 궁합)
+- 세계 최초 **QUIC 프로토콜** 지원, 더 빠른 QUIC 계열 프로토콜 제공 (pkz-clash 클라이언트와 최적의 궁합)
 - 스트리밍 및 ChatGPT 접근 지원
 - 공식 사이트: [https://狗狗加速.com](https://cvr.dginv.click/#/register?code=oaxsAGo6)
 
@@ -102,7 +102,7 @@ Windows (x64/x86), Linux (x64/arm64), macOS 11+ (Intel/Apple)을 지원합니다
 
 ### 후원
 
-[Clash Verge Rev 개발 후원](https://github.com/sponsors/clash-verge-rev)
+[pkz-clash 개발 후원](https://github.com/sponsors/clash-verge-rev)
 
 ## 개발
 
@@ -122,7 +122,7 @@ Issue와 Pull Request를 환영합니다!
 
 ## 감사의 말
 
-Clash Verge Rev는 다음 프로젝트에 기반하거나 영향을 받았습니다:
+pkz-clash는 다음 프로젝트에 기반하거나 영향을 받았습니다:
 
 - [zzzgydi/clash-verge](https://github.com/zzzgydi/clash-verge): Windows / macOS / Linux용 Tauri 기반 Clash GUI
 - [tauri-apps/tauri](https://github.com/tauri-apps/tauri): 웹 프론트엔드로 더 작고 빠르고 안전한 데스크톱 앱을 빌드

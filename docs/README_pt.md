@@ -1,7 +1,7 @@
 <h1 align="center">
   <img src="../src-tauri/icons/icon.png" alt="Clash" width="128" />
   <br>
-  Continuação do <a href="https://github.com/zzzgydi/clash-verge">Clash Verge</a>
+  Continuação do <a href="https://github.com/zzzgydi/clash-verge">pkz-clash</a>
   <br>
 </h1>
 
@@ -55,12 +55,12 @@ Entre em [@clash_verge_rev](https://t.me/clash_verge_re) para acompanhar as novi
 #### [Doggygo VPN — Acelerador global focado em desempenho](https://cvr.dginv.click/#/register?code=oaxsAGo6)
 
 - Serviço internacional de alto desempenho com teste gratuito, planos com desconto, desbloqueio de streaming e suporte de primeira linha ao protocolo Hysteria.
-- Cadastre-se pelo link exclusivo do Clash Verge e ganhe um teste de 3 dias com 1 GB de tráfego diário: [Cadastre-se](https://cvr.dginv.click/#/register?code=oaxsAGo6)
-- Cupom exclusivo de 20% de desconto para usuários do Clash Verge: `verge20` (limitado a 500 usos)
+- Cadastre-se pelo link exclusivo do pkz-clash e ganhe um teste de 3 dias com 1 GB de tráfego diário: [Cadastre-se](https://cvr.dginv.click/#/register?code=oaxsAGo6)
+- Cupom exclusivo de 20% de desconto para usuários do pkz-clash: `verge20` (limitado a 500 usos)
 - Plano promocional a partir de ¥15,8 por mês com 160 GB, mais 20% de desconto adicional no pagamento anual
 - Equipe sediada no exterior para um serviço confiável, com até 50% de comissão compartilhada
 - Clusters balanceados com rotas dedicadas de alta velocidade (compatíveis com clientes antigos), latência extremamente baixa, reprodução 4K sem travamentos
-- Primeiro provedor global com **protocolo QUIC**, agora com protocolos da família QUIC mais rápidos (ideal para o cliente Clash Verge)
+- Primeiro provedor global com **protocolo QUIC**, agora com protocolos da família QUIC mais rápidos (ideal para o cliente pkz-clash)
 - Desbloqueia serviços de streaming e acesso ao ChatGPT
 - Site oficial: [https://狗狗加速.com](https://cvr.dginv.click/#/register?code=oaxsAGo6)
 
@@ -102,7 +102,7 @@ Acesse a [página de FAQ](https://clash-verge-rev.github.io/faq/windows.html) pa
 
 ### Doações
 
-[Apoie o desenvolvimento do Clash Verge Rev](https://github.com/sponsors/clash-verge-rev)
+[Apoie o desenvolvimento do pkz-clash](https://github.com/sponsors/clash-verge-rev)
 
 ## Desenvolvimento
 
@@ -122,7 +122,7 @@ Issues e pull requests são bem-vindos.
 
 ## Agradecimentos
 
-O Clash Verge Rev é baseado nos projetos a seguir, ou se inspira neles:
+O pkz-clash é baseado nos projetos a seguir, ou se inspira neles:
 
 - [zzzgydi/clash-verge](https://github.com/zzzgydi/clash-verge): Interface gráfica para o Clash baseada em Tauri. Compatível com Windows, macOS e Linux.
 - [tauri-apps/tauri](https://github.com/tauri-apps/tauri): Crie aplicativos de desktop menores, mais rápidos e mais seguros com um frontend web.
