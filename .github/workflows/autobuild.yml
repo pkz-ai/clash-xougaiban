@@ -49,6 +49,7 @@ jobs:
           {
             echo "BUILDTIME=$(TZ=Asia/Shanghai date)"
             echo "VERSION=$VERSION"
+            echo "RELEASE_NAME=v${VERSION%%+*}"
             echo "DOWNLOAD_URL=https://github.com/${{ github.repository }}/releases/download/autobuild"
           } >> "$GITHUB_ENV"
         shell: bash
@@ -62,7 +63,7 @@ jobs:
           fi
 
           cat > release.txt << EOF
-          $UPDATE_LOGS
+          $(cat scripts/release/fork-notes.md 2>/dev/null || echo "See the commit history for changes")
 
           ## 下载地址
 
@@ -91,6 +92,8 @@ jobs:
 
           Created at ${{ env.BUILDTIME }}.
           EOF
+          echo "" >> release.txt
+          echo "这个PR/Issuse/Release是AI更改或修改或提出" >> release.txt
 
       - name: Upload Release
         id: upload_release
@@ -98,7 +101,7 @@ jobs:
         with:
           tag_name: ${{ env.TAG_NAME }}
           target_commitish: ${{ github.sha }}
-          name: 'Clash Verge Rev ${{ env.TAG_CHANNEL }}'
+          name: ${{ env.RELEASE_NAME }}
           body_path: release.txt
           prerelease: true
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -199,7 +202,7 @@ jobs:
         with:
           releaseId: ${{ needs.update_tag.outputs.release_id }}
           tagName: ${{ env.TAG_NAME }}
-          releaseName: 'Clash Verge Rev ${{ env.TAG_CHANNEL }}'
+          releaseName: ${{ env.RELEASE_NAME }}
           releaseBody: 'More new features are now supported.'
           releaseDraft: false
           prerelease: true
@@ -331,13 +334,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install jq
           echo "VERSION=$(cat package.json | jq '.version' | tr -d '"')" >> $GITHUB_ENV
+          echo "RELEASE_NAME=v${VERSION%%+*}" >> $GITHUB_ENV
           echo "BUILDTIME=$(TZ=Asia/Shanghai date)" >> $GITHUB_ENV
 
       - name: Upload Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.TAG_NAME }}
-          name: 'Clash Verge Rev ${{ env.TAG_CHANNEL }}'
+          name: ${{ env.RELEASE_NAME }}
           prerelease: true
           token: ${{ secrets.GITHUB_TOKEN }}
           files: |
@@ -445,7 +449,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.TAG_NAME }}
-          name: 'Clash Verge Rev ${{ env.TAG_CHANNEL }}'
+          name: ${{ env.RELEASE_NAME }}
           prerelease: true
           token: ${{ secrets.GITHUB_TOKEN }}
           files: target/${{ matrix.target }}/release/bundle/nsis/*setup*
@@ -492,6 +496,7 @@ jobs:
         run: |
           {
             echo "VERSION=$VERSION"
+            echo "RELEASE_NAME=v${VERSION%%+*}"
             echo "DOWNLOAD_URL=https://github.com/${{ github.repository }}/releases/download/autobuild"
             echo "BUILDTIME=$(TZ=Asia/Shanghai date)"
           } >> "$GITHUB_ENV"
@@ -506,7 +511,7 @@ jobs:
           fi
 
           cat > release.txt << EOF
-          $UPDATE_LOGS
+          $(cat scripts/release/fork-notes.md 2>/dev/null || echo "See the commit history for changes")
 
           ## 下载地址
 
@@ -535,6 +540,8 @@ jobs:
 
           Created at ${{ env.BUILDTIME }}.
           EOF
+          echo "" >> release.txt
+          echo "这个PR/Issuse/Release是AI更改或修改或提出" >> release.txt
 
       - name: Send Telegram Notification
         run: node scripts/release/telegram.mjs
