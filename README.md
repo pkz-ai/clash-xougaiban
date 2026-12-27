@@ -1,7 +1,7 @@
 <h1 align="center">
   <img src="./src-tauri/icons/icon.png" alt="Clash" width="128" />
   <br>
-  Continuation of <a href="https://github.com/zzzgydi/clash-verge">Pkz-Clash</a>
+  Continuation of <a href="https://github.com/zzzgydi/clash-verge">pkz-clash  </a>
   <br>
 </h1>
 
@@ -61,7 +61,7 @@ Refer to [Doc FAQ Page](https://clash-verge-rev.github.io/faq/windows.html)
 
 ### Donation
 
-[捐助pkz-clash的开发] 没有网站
+[捐助pkz-clash  的开发] 没有网站
 
 ## Development
 
@@ -86,7 +86,7 @@ Issue and PR welcome!
 
 ## Acknowledgement
 
-Clash Verge rev was based on or inspired by these projects and so on:
+pkz-clash  was based on or inspired by these projects and so on:
 
 - [zzzgydi/clash-verge](https://github.com/zzzgydi/clash-verge): A Clash GUI based on tauri. Supports Windows, macOS and Linux.
 - [tauri-apps/tauri](https://github.com/tauri-apps/tauri): Build smaller, faster, and more secure desktop applications with a web frontend.
@@ -97,9 +97,9 @@ Clash Verge rev was based on or inspired by these projects and so on:
 
 ## Privacy
 
-Clash Verge Rev 不收集任何用户数据，配置与日志仅保存在本地。详见[隐私政策](./PRIVACY.md)。
+pkz-clash  不收集任何用户数据，配置与日志仅保存在本地。详见[隐私政策](./PRIVACY.md)。
 
-Clash Verge Rev does not collect any user data; configuration and logs stay on
+pkz-clash  does not collect any user data; configuration and logs stay on
 your own device. See the [Privacy Policy](./PRIVACY.md) for details.
 
 ## License
