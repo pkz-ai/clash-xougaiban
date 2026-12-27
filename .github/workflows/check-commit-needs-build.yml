@@ -32,6 +32,9 @@ on:
       last_tauri_commit:
         description: 'The last commit hash with Tauri-related changes'
         value: ${{ jobs.check_commit.outputs.last_tauri_commit }}
+      base_version:
+        description: 'The package version without the autobuild suffix'
+        value: ${{ jobs.check_commit.outputs.base_version }}
       autobuild_version:
         description: 'The generated autobuild version string'
         value: ${{ jobs.check_commit.outputs.autobuild_version }}
@@ -49,6 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       should_run: ${{ steps.check.outputs.should_run }}
+      base_version: ${{ steps.check.outputs.base_version }}
       last_tauri_commit: ${{ steps.check.outputs.last_tauri_commit }}
       autobuild_version: ${{ steps.check.outputs.autobuild_version }}
     steps:
@@ -89,6 +93,7 @@ jobs:
 
           echo "last_tauri_commit=$LAST_TAURI_COMMIT" >> "$GITHUB_OUTPUT"
           echo "autobuild_version=$AUTOBUILD_VERSION" >> "$GITHUB_OUTPUT"
+          echo "base_version=$CURRENT_BASE_VERSION" >> "$GITHUB_OUTPUT"
 
           if [ "${{ inputs.force_build }}" == "true" ]; then
             echo "🚀 Force build requested"
@@ -97,20 +102,21 @@ jobs:
           fi
 
           echo "🔍 Checking autobuild release and latest.json..."
-          AUTOBUILD_RELEASE_EXISTS=$(gh release view "${{ env.TAG_NAME }}" --json id -q '.id' 2>/dev/null || echo "")
+          # The newest version release carries latest.json for the in-app updater.
+          AUTOBUILD_RELEASE_EXISTS=$(gh release view --json id -q '.id' 2>/dev/null || echo "")
 
           if [ -z "$AUTOBUILD_RELEASE_EXISTS" ]; then
             echo "✅ No autobuild release exists, build needed"
             echo "should_run=true" >> "$GITHUB_OUTPUT"
           else
-            LATEST_JSON_EXISTS=$(gh release view "${{ env.TAG_NAME }}" --json assets -q '.assets[] | select(.name == "latest.json") | .name' 2>/dev/null || echo "")
+            LATEST_JSON_EXISTS=$(gh release view --json assets -q '.assets[] | select(.name == "latest.json") | .name' 2>/dev/null || echo "")
             
             if [ -z "$LATEST_JSON_EXISTS" ]; then
               echo "✅ No latest.json found in autobuild release, build needed"
               echo "should_run=true" >> "$GITHUB_OUTPUT"
             else
               echo "📥 Downloading latest.json to check version..."
-              LATEST_JSON_URL="https://github.com/clash-verge-rev/clash-verge-rev/releases/download/autobuild/latest.json"
+              LATEST_JSON_URL="https://github.com/${{ github.repository }}/releases/latest/download/latest.json"
               
               LATEST_JSON_CONTENT=$(curl -sL "$LATEST_JSON_URL" 2>/dev/null || echo "")
               
