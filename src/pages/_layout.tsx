@@ -191,6 +191,7 @@ const Layout = () => {
                 <Outlet />
               </BaseErrorBoundary>
             </div>
+            <div className="layout-footer-note">基于clash verge修改的版本</div>
           </div>
         </div>
       </Paper>

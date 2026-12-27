@@ -101,7 +101,21 @@
         top: 0;
         left: 0;
         right: 1px;
-        bottom: 0px;
+        bottom: 20px;
+      }
+
+      .layout-footer-note {
+        position: absolute;
+        left: 0;
+        right: 1px;
+        bottom: 0;
+        height: 20px;
+        line-height: 20px;
+        text-align: center;
+        font-size: 11px;
+        opacity: 0.55;
+        user-select: none;
+        pointer-events: none;
       }
     }
   }
