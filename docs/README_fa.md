@@ -99,10 +99,6 @@
 
 برای راهنمایی‌های مربوط به هر پلتفرم، به [صفحه سوالات متداول](https://clash-verge-rev.github.io/faq/windows.html) مراجعه کنید.
 
-### اهدا
-
-[پشتیبانی از توسعه pkz-clash](https://github.com/sponsors/clash-verge-rev)
-
 ## توسعه
 
 برای دستورالعمل‌های دقیق مشارکت، به [CONTRIBUTING.md](../CONTRIBUTING.md) مراجعه کنید.

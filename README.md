@@ -59,10 +59,6 @@ Supports Windows (x64/x86), Linux (x64/arm64) and macOS 11+ (intel/apple).
 
 Refer to [Doc FAQ Page](https://clash-verge-rev.github.io/faq/windows.html)
 
-### Donation
-
-[捐助pkz-clash  的开发] 没有网站
-
 ## Development
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for more details.

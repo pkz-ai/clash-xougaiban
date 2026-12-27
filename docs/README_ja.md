@@ -44,12 +44,6 @@ Windows (x64/x86)、Linux (x64/arm64)、macOS 11+ (Intel/Apple) をサポート�
 
 詳しい導入手順やトラブルシュートは [ドキュメントサイト](https://clash-verge-rev.github.io/) を参照してください。
 
-### Telegram チャンネル
-
-更新情報は [@clash_verge_rev](https://t.me/clash_verge_re) をフォローしてください。
-
----
-
 ## プロモーション
 
 #### [Doggygo VPN — 高性能グローバルアクセラレータ](https://cvr.dginv.click/#/register?code=oaxsAGo6)
@@ -99,10 +93,6 @@ Windows (x64/x86)、Linux (x64/arm64)、macOS 11+ (Intel/Apple) をサポート�
 ### FAQ
 
 プラットフォーム別の案内は [FAQ ページ](https://clash-verge-rev.github.io/faq/windows.html) を参照してください。
-
-### 寄付
-
-[pkz-clash の開発を支援する](https://github.com/sponsors/clash-verge-rev)
 
 ## 開発
 

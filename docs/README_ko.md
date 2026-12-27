@@ -100,10 +100,6 @@ Windows (x64/x86), Linux (x64/arm64), macOS 11+ (Intel/Apple)을 지원합니다
 
 플랫폼별 가이드는 [FAQ 페이지](https://clash-verge-rev.github.io/faq/windows.html)에서 확인하세요.
 
-### 후원
-
-[pkz-clash 개발 후원](https://github.com/sponsors/clash-verge-rev)
-
 ## 개발
 
 자세한 기여 가이드는 [CONTRIBUTING.md](../CONTRIBUTING.md)를 참고하세요.
