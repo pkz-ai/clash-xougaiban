@@ -279,7 +279,7 @@ export function WebModeViewer({ ref }: Props) {
             <Button size="small" endIcon={<OpenInNew />} onClick={() => void openUrl(localUrl)}>
               127.0.0.1:{status.port}
             </Button>
-            {status.lanAddresses.map((address) => (
+            {(status.lanAddresses ?? []).map((address) => (
               <Button
                 key={address}
                 size="small"

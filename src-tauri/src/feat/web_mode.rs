@@ -22,6 +22,7 @@ const MAX_DASHBOARD_BYTES: usize = 64 * 1024 * 1024;
 const DOWNLOAD_STALL_SECS: u64 = 30;
 
 #[derive(Clone, Debug, Serialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
 pub struct WebModeStatus {
     pub enabled: bool,
     pub port: u16,

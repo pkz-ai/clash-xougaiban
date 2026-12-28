@@ -70,6 +70,7 @@ static TUNNEL_OUTPUT: LazyLock<Mutex<TunnelOutput>> = LazyLock::new(|| {
 static LOGIN_URL: LazyLock<Mutex<Option<String>>> = LazyLock::new(|| Mutex::new(None));
 
 #[derive(Clone, Debug, serde::Serialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
 pub struct CloudflaredStatus {
     pub installed: bool,
     pub binary_path: Option<String>,
