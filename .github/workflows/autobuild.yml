@@ -51,7 +51,7 @@ jobs:
           {
             echo "BUILDTIME=$(TZ=Asia/Shanghai date)"
             echo "VERSION=$VERSION"
-            echo "RELEASE_NAME=v${VERSION%%+*}"
+            echo "RELEASE_NAME=pkz-clash v${VERSION%%+*}"
             echo "DOWNLOAD_URL=https://github.com/${{ github.repository }}/releases/download/$TAG_NAME"
           } >> "$GITHUB_ENV"
         shell: bash
@@ -342,7 +342,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install jq
           echo "VERSION=$(cat package.json | jq '.version' | tr -d '"')" >> $GITHUB_ENV
-          echo "RELEASE_NAME=v${VERSION%%+*}" >> $GITHUB_ENV
+          echo "RELEASE_NAME=pkz-clash v${VERSION%%+*}" >> $GITHUB_ENV
           echo "BUILDTIME=$(TZ=Asia/Shanghai date)" >> $GITHUB_ENV
 
       - name: Upload Release
@@ -506,7 +506,7 @@ jobs:
         run: |
           {
             echo "VERSION=$VERSION"
-            echo "RELEASE_NAME=v${VERSION%%+*}"
+            echo "RELEASE_NAME=pkz-clash v${VERSION%%+*}"
             echo "DOWNLOAD_URL=https://github.com/${{ github.repository }}/releases/download/$TAG_NAME"
             echo "BUILDTIME=$(TZ=Asia/Shanghai date)"
           } >> "$GITHUB_ENV"
