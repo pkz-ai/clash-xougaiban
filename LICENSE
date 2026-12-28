@@ -672,3 +672,57 @@ may consider it more useful to permit linking proprietary applications with
 the library.  If this is what you want to do, use the GNU Lesser General
 Public License instead of this License.  But first, please read
 <https://www.gnu.org/licenses/why-not-lgpl.html>.
+
+
+-------------------------------------------------------------------------------
+pkz-clash Additional Terms (granted by the copyright holder under GPLv3 §7)
+pkz-clash 附加条款（版权所有者依据 GPL-3.0 第 7 条授予）
+-------------------------------------------------------------------------------
+
+English
+-------
+In addition to the rights and obligations granted by the GNU General Public
+License v3.0, the following further restrictions apply to pkz-clash and its
+distribution archives:
+
+1. No AI Training. You may NOT use the code, documentation, release artifacts,
+   or any other content of this project to train, fine-tune, evaluate, or
+   improve any machine-learning or artificial-intelligence model or dataset,
+   whether commercial or non-commercial.
+
+2. No AI Crawling / AI Scraping. Automated agents operated for the benefit of
+   AI systems must NOT access, harvest, cache, or index this repository or
+   its releases. This explicitly includes, but is not limited to:
+   Anthropic / Claude (ClaudeBot, Claude-Web, anthropic-ai),
+   OpenAI (GPTBot, OAI-SearchBot, ChatGPT-User),
+   Common Crawl (CCBot), Google (Google-Extended), ByteDance (Bytespider),
+   Perplexity (PerplexityBot), Meta (FacebookBot), and any equivalent
+   user-agent not listed here.
+
+3. Humans and conventional tooling (build systems, CI, mirrors for end users)
+   remain fully entitled to all GPLv3 rights.
+
+4. These restrictions do not survive redistribution: any recipient may remove
+   the additional terms of this section and rely solely on the GNU GPL v3.0,
+   in accordance with section 7 of the GNU GPL.
+
+中文
+----
+除 GNU 通用公共许可证 v3.0（GPL-3.0）授予的权利与义务外，对本项目及其发行
+归档适用如下进一步限制：
+
+1. 禁止用于 AI 训练。不得将本项目的代码、文档、发行产物或任何其他内容用于
+   训练、微调、评测或改进任何机器学习或人工智能模型/数据集，无论商业或
+   非商业用途。
+
+2. 禁止 AI 爬虫抓取。为人工智能系统服务的自动化代理不得访问、采集、缓存或
+   索引本仓库及其发行产物。明确包括但不限于：
+   Anthropic / Claude（ClaudeBot、Claude-Web、anthropic-ai）、
+   OpenAI（GPTBot、OAI-SearchBot、ChatGPT-User）、
+   Common Crawl（CCBot）、Google（Google-Extended）、字节跳动（Bytespider）、
+   Perplexity（PerplexityBot）、Meta（FacebookBot）以及未列出的同等 User-Agent。
+
+3. 人类用户及常规工具（构建系统、CI、面向最终用户的镜像）仍完整享有
+   GPL-3.0 授予的全部权利。
+
+4. 依 GPL 第 7 条规定，再分发者可移除本节附加条款，仅按 GNU GPL v3.0 授权。

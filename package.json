@@ -1,7 +1,7 @@
 {
   "name": "clash-verge",
   "version": "2.6.2",
-  "license": "GPL-3.0-only",
+  "license": "GPL-3.0-only WITH pkz-clash-ai-addendum",
   "scripts": {
     "prepare": "node .githooks/setup.mjs",
     "dev": "cross-env RUST_BACKTRACE=full tauri dev",
