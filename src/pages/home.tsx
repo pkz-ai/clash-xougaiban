@@ -238,7 +238,7 @@ const HomePage = () => {
     (verge?.home_cards as HomeCardsSettings | undefined) ?? DEFAULT_HOME_CARDS
 
   const toGithubDoc = useLockFn(() =>
-    openExternalUrl('https://clash-verge-rev.github.io/index.html').catch(
+    openExternalUrl('https://github.com/pkz-ai/clash-xougaiban#readme').catch(
       showNotice.error,
     ),
   )
