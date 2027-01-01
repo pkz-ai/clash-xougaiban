@@ -83,9 +83,9 @@ tracing = "0.1.45"
 tauri = { version = "2.13.1" }
 tauri-plugin-clipboard-manager = "2.5.0"
 parking_lot = "0.13.0"
-anyhow = "1.0.105"
+anyhow = "1.0.106"
 ipnet = "2.12.3"
-thiserror = "2.0.27"
+thiserror = "2.0.30"
 zip = "9.10.1"
 boa_engine = "0.22.0"
 futures = "0.3.34"
@@ -101,7 +101,7 @@ tokio = { version = "1.55.1", features = [
 ] }
 flexi_logger = "0.32.1"
 log = "0.4.35"
-reqwest = { version = "0.13.5", features = [
+reqwest = { version = "0.13.6", features = [
   "json",
   "cookies",
   "gzip",
@@ -112,7 +112,7 @@ rust_iso3166 = "0.2.0"
 
 serde = { version = "1.0.230" }
 tristr = { git = "https://github.com/Tunglies/tristr", rev = "d849e5cff47a570849c2e1bada0a2b6481cf3378", default-features = false, features = ["serde", "specta"] }
-serde_json = { version = "1.0.157" }
+serde_json = { version = "1.0.158" }
 serde_yaml_ng = { version = "0.10.0" }
 sha2 = "0.11.3"
 specta = "=2.0.0-rc.26"

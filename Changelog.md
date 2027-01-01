@@ -23,6 +23,10 @@
      GitHub, so they never reach users. -->
 ## v2.6.1
 
+> [!IMPORTANT]
+> **macOS**：TUN 模式下，Clash Verge 不再主动修改网卡 DNS 或写入占位地址，DNS 接管交由 Mihomo 管理。
+> Fake-IP 下「Auto」默认使用 `native`，自定义内核需 Mihomo v1.19.33 或更高版本。
+
 - **Mihomo 内核升级至 v1.19.36**
 
 <details>
@@ -30,11 +34,13 @@
 
 - 修复扩展脚本计算的监听端口可能导致配置校验失败
 - 修复扩展脚本改变 DNS 策略优先级及 Hosts 配置顺序
+- 修复 DNS 覆写中「Fallback」示例包含国内 DNS，避免后备解析配置错误
 
 **🍎 macOS**
 
 - 修复 macOS 关闭主窗口时系统菜单栏上下跳动
 - 修复 macOS 托盘图标过大
+- 修复 macOS 开启 TUN 后浏览器自动升级至 DoH，导致访问缓慢或域名分流失效
 
 </details>
 
